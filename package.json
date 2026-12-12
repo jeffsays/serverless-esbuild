@@ -52,7 +52,7 @@
     "acorn-walk": "^8.2.0",
     "anymatch": "^3.1.3",
     "archiver": "^5.3.1",
-    "bestzip": "^2.2.1",
+    "bestzip": "^4.0.5",
     "chokidar": "^3.5.3",
     "effect": "^4.1.4",
     "execa": "^5.1.1",

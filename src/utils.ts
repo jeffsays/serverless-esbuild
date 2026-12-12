@@ -1,5 +1,5 @@
 import archiver from 'archiver';
-import { bestzip } from 'bestzip';
+import { bestZip } from 'bestzip';
 import * as Cause from 'effect/Cause';
 import * as Effect from 'effect/Effect';
 import execa from 'execa';
@@ -91,8 +91,12 @@ export const zip = async (zipPath: string, filesPathList: IFiles, useNativeZip =
     // prepare zip folder
     yield* fsUtils.makePath(path.dirname(zipPath));
     // zip the temporary directory
+    // bestzip v4 stores symlinks as links by default; follow them so the archive holds file contents,
+    // matching the node zip path below (which reads through links) and bestzip v2's behavior.
     yield* Effect.tryPromise(() =>
-      useNativeZip ? bestzip({ source: '*', destination: zipPath, cwd: temp }) : nodeZip(zipPath, filesPathList)
+      useNativeZip
+        ? bestZip({ source: '*', destination: zipPath, cwd: temp, followSymLinks: true })
+        : nodeZip(zipPath, filesPathList)
     );
   }).pipe(Effect.scoped);
 
